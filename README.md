@@ -32,22 +32,22 @@ Then open http://localhost:3000.
 
 ## Folders and owners
 
-| Folder                       | What goes there                      | Owner                                       |
-| ---------------------------- | ------------------------------------ | ------------------------------------------- |
-| `src/app/(site)`             | ISO Website screens                  | Frontend 1                                  |
-| `src/app/quest`              | CyberQuest screens                   | Frontend 2                                  |
-| `src/app/pathways`           | Career Pathways screens              | Frontend 3                                  |
-| `src/contracts`              | The API contract                     | Technical Lead with both teams              |
-| `src/server/progress`        | Accounts, saved progress and ratings | Backend 1                                   |
-| `src/server/auth`            | Sign-in and sessions                 | Backend 1                                   |
-| `src/server/db`              | Database schema and connection       | Backend 1                                   |
-| `src/server/challenges`      | Answer checks, hints and scoring     | Backend 2                                   |
-| `src/server/recommendations` | Quiz and career matching             | Backend 3                                   |
-| `src/server/content`         | Reads the CMS                        | Backend 1 with Frontend 1 (to be confirmed) |
-| `content/challenges`         | One folder per challenge             | Challenge Developers                        |
-| `content/careers`            | Career mapping content               | Researchers                                 |
-| `sanity`                     | Article layouts for the editor       | Frontend 1 with Editorial                   |
-| `docs/adr`                   | Decision notes                       | Technical Lead                              |
+| Folder                       | What goes there                                                                      | Owner                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------- |
+| `src/app/(site)`             | ISO Website screens                                                                  | Frontend 1                                  |
+| `src/app/quest`              | CyberQuest screens                                                                   | Frontend 2                                  |
+| `src/app/pathways`           | Career Pathways screens                                                              | Frontend 3                                  |
+| `src/contracts`              | The API contract                                                                     | Technical Lead with both teams              |
+| `src/server/progress`        | Accounts, saved progress and ratings                                                 | Backend 1                                   |
+| `src/server/auth`            | Sign-in and sessions                                                                 | Backend 1                                   |
+| `src/server/db`              | Database schema and connection                                                       | Backend 1                                   |
+| `src/server/challenges`      | Answer checks, hints and scoring                                                     | Backend 2                                   |
+| `src/server/recommendations` | Quiz and career matching                                                             | Backend 3                                   |
+| `src/server/content`         | Reads the CMS                                                                        | Backend 1 with Frontend 1 (to be confirmed) |
+| `content/challenges`         | Pointer only: challenges and answers live in the private `CyberPath-challenges` repo | Challenge Developers                        |
+| `content/careers`            | Career mapping content                                                               | Researchers                                 |
+| `sanity`                     | Article layouts for the editor                                                       | Frontend 1 with Editorial                   |
+| `docs/adr`                   | Decision notes                                                                       | Technical Lead                              |
 
 ## Working rules
 

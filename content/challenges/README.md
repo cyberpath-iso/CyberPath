@@ -1,7 +1,9 @@
 # Challenges
 
-One folder per challenge.
+Challenges do not live here. This repo is public, and challenges include answers.
 
-The file format is not set yet. We will agree on it in weeks 3 to 4.
+They live in the private repo `theoithinkk/CyberPath-challenges`, one folder per challenge. Ask the Tech Lead for access. See [decision 9](../../docs/adr/0009-challenge-answers-in-a-private-repo.md).
+
+Never commit an answer, hint or writeup to this repo.
 
 Owner: Challenge Developers.
