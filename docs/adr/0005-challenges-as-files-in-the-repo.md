@@ -1,6 +1,6 @@
 # 5. Challenges as files in the repo
 
-Status: Proposed
+Status: Proposed. Where the files live is replaced by [decision 9](0009-challenge-answers-in-a-private-repo.md).
 
 Date: 2026-11-11
 
