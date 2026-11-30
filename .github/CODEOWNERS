@@ -1,0 +1,28 @@
+# Code owners for CyberPath.
+#
+# The commented lines use placeholders. Replace each placeholder with the
+# owner's real GitHub username, then uncomment the line. Do not uncomment a
+# line that still has a placeholder. A line with an unknown user makes this
+# whole file invalid.
+
+# Live rules
+/src/contracts/  @theoithinkk
+/docs/adr/       @theoithinkk
+
+# Screens
+# /src/app/(site)/   @FRONTEND-1-HANDLE
+# /src/app/quest/    @FRONTEND-2-HANDLE
+# /src/app/pathways/ @FRONTEND-3-HANDLE
+
+# Server
+# /src/server/progress/        @BACKEND-1-HANDLE
+# /src/server/auth/            @BACKEND-1-HANDLE
+# /src/server/db/              @BACKEND-1-HANDLE
+# /src/server/challenges/      @BACKEND-2-HANDLE
+# /src/server/recommendations/ @BACKEND-3-HANDLE
+# /src/server/content/         @BACKEND-1-HANDLE @FRONTEND-1-HANDLE
+
+# Content and CMS
+# /content/challenges/ @CHALLENGE-DEVELOPERS-HANDLE
+# /content/careers/    @RESEARCHERS-HANDLE
+# /sanity/             @FRONTEND-1-HANDLE @EDITORIAL-HANDLE
