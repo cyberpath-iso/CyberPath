@@ -24,8 +24,10 @@ Rules:
 - No reply ever contains an answer. Attempts only return `correct` or `not_yet`.
 - A change to this contract needs the Tech Lead and one frontend and one backend reviewer.
 
-Open questions for the review:
+Settled questions:
 
-- Hint cost: points taken off the challenge, or a flat cost?
-- Should `GET /api/v1/recommendations` work before the quiz, from solved challenges alone?
-- Zod schemas for runtime validation, once the stack proposal is accepted.
+- Hints: up to 2 per challenge, each taking 20% off that challenge's points (decision 16).
+- `GET /api/v1/recommendations` works before the quiz, from solved challenges alone. `basedOn` tells the screen what was used (decision 16).
+- Every request body gets a Zod schema here, checked at runtime by the route handlers (decision 14).
+
+Left for the Day 2 review: does every screen in the release-1 feature list have the data it needs?
