@@ -1,28 +1,30 @@
 # Code owners for CyberPath.
 #
-# The commented lines use placeholders. Replace each placeholder with the
-# owner's real GitHub username, then uncomment the line. Do not uncomment a
-# line that still has a placeholder. A line with an unknown user makes this
-# whole file invalid.
+# GitHub does not count an author's approval of their own pull request, so
+# every live line needs at least two owners.
+#
+# Commented lines are waiting on someone. Uncomment a line once every person on
+# it has accepted their repo invite and no placeholder is left. GitHub ignores
+# an owner who does not have write access.
 
 # Live rules
-/src/contracts/  @theoithinkk
-/docs/adr/       @theoithinkk
+/src/contracts/  @theoithinkk @skyparado
+/docs/adr/       @theoithinkk @skyparado
 
 # Screens
-# /src/app/(site)/   @FRONTEND-1-HANDLE
-# /src/app/quest/    @FRONTEND-2-HANDLE
-# /src/app/pathways/ @FRONTEND-3-HANDLE
+/src/app/(site)/     @HannahCorpuz @theoithinkk
+# /src/app/quest/    @jeroentenorio930 @theoithinkk
+# /src/app/pathways/ @AndreiPalonpon @theoithinkk
 
 # Server
-# /src/server/progress/        @BACKEND-1-HANDLE
-# /src/server/auth/            @BACKEND-1-HANDLE
-# /src/server/db/              @BACKEND-1-HANDLE
-# /src/server/challenges/      @BACKEND-2-HANDLE
-# /src/server/recommendations/ @BACKEND-3-HANDLE
-# /src/server/content/         @BACKEND-1-HANDLE @FRONTEND-1-HANDLE
+# /src/server/progress/        @BACKEND-1-HANDLE @theoithinkk
+# /src/server/auth/            @BACKEND-1-HANDLE @theoithinkk
+# /src/server/db/              @BACKEND-1-HANDLE @theoithinkk
+/src/server/challenges/        @xmdbro @theoithinkk
+# /src/server/recommendations/ @KyGit25 @theoithinkk
+# /src/server/content/         @BACKEND-1-HANDLE @HannahCorpuz
 
 # Content and CMS
-# /content/challenges/ @CHALLENGE-DEVELOPERS-HANDLE
-# /content/careers/    @RESEARCHERS-HANDLE
-# /sanity/             @FRONTEND-1-HANDLE @EDITORIAL-HANDLE
+# /content/challenges/ @CHALLENGE-DEVELOPERS-HANDLE @theoithinkk
+# /content/careers/    @RESEARCHERS-HANDLE @theoithinkk
+# /sanity/             @HannahCorpuz @EDITORIAL-HANDLE
