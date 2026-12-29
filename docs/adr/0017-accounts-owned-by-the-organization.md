@@ -12,7 +12,7 @@ We use several services: GitHub, Netlify, Neon, Google Cloud for sign-in, Sanity
 
 - One organization Google account owns every service. Two people hold its keys: the Tech Lead and the Project Lead. Both use two-factor sign-in, and the recovery codes are kept outside chat.
 - Both repos move into a free GitHub organization owned by that account.
-- Everyone else uses their own account, invited with the least access their task needs. Only DevSecOps can touch production.
+- Everyone else uses their own account, invited with the least access their task needs. DevSecOps proposes production changes, and the Tech Lead or the Project Lead applies them.
 - Passwords and keys live in a password manager and in the host's secret settings, never in chat or the repo.
 - An access list in the team sheet records who has access to what. It is reviewed at the end of each phase, and people are removed the day they leave.
 

@@ -10,11 +10,11 @@ We need PostgreSQL for players, progress, solves, ratings, answer digests and ra
 
 ## Decision
 
-We use one Neon Free project in an Asian region close to our users, with separate branches for development, the test site and production. Backend code talks to it through Drizzle ORM, and every schema change is a versioned migration in `src/server/db`. Only DevSecOps can reach the production branch.
+We use two Neon Free projects in an Asian region close to our users. One holds production only. The other has separate branches for development and the test site. Backend code talks to it through Drizzle ORM, and every schema change is a versioned migration in `src/server/db`. Only the Tech Lead and the Project Lead can reach the production project. DevSecOps proposes changes to it and they apply them (decision 17).
 
 ## Consequences
 
-The database costs nothing and schema changes are reviewed like code. After 5 idle minutes the first request is slightly slower while the database wakes. 1 GB is far more than we need, but writes fail if we pass it, so DevSecOps watches storage monthly.
+The database costs nothing and schema changes are reviewed like code. Compute hours are counted per project, so development and testing cannot use up production's hours. If a project does run out, its database stops until the next billing period, so nothing may keep production awake on a timer (decision 15). After 5 idle minutes the first request is slightly slower while the database wakes. 1 GB is far more than we need, but writes fail if we pass it, so DevSecOps watches storage and compute hours monthly.
 
 ## Sources
 

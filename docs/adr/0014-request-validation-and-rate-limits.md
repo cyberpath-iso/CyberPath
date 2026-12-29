@@ -10,8 +10,8 @@ TypeScript types in the API contract only check our own code. They do not stop a
 
 ## Decision
 
-Every request body in the API contract gets a Zod schema in `src/contracts`, and route handlers reject anything that fails it with `invalid_input`. Answer attempts are limited to 10 a minute per player and per IP address, counted in a Postgres table. Going over returns 429 with `retryAfterSeconds`.
+Every request body in the API contract gets a Zod schema in `src/contracts`, and route handlers reject anything that fails it with `invalid_input`. Answer attempts are limited to 10 a minute per player and 100 a minute per IP address, counted in a Postgres table. This settles the limit decision 6 proposed. Going over returns 429 with `retryAfterSeconds`.
 
 ## Consequences
 
-Bad input is stopped at the door, and the contract's types and runtime checks come from one source. The rate limit needs no extra service. If traffic ever grows enough to strain the database, we move the counter to Redis in a new note.
+Bad input is stopped at the door, and the contract's types and runtime checks come from one source. The IP limit is higher because players on the same campus network can share one address, and a low limit would lock out a whole room during an event. It still slows down someone who keeps starting new guest sessions. The rate limit needs no extra service. If traffic ever grows enough to strain the database, we move the counter to Redis in a new note.

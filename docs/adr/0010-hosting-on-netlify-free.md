@@ -14,11 +14,13 @@ We need to host one Next.js 16 app (decision 1) for free. Three free options wer
 
 ## Decision
 
-We host on the Netlify Free plan, owned by the organization account (decision 17). Every pull request gets a deploy preview. Production deploys from `main`.
+We host on the Netlify Free plan, owned by the organization account (decision 17). Every pull request gets a deploy preview.
+
+Production deploys from a protected `release` branch, not from `main`. `main` deploys as a branch deploy and serves as the test site. Once a week we merge `main` into `release`. Urgent fixes can go out between releases.
 
 ## Consequences
 
-Hosting costs nothing and cannot surprise us with a bill: when credits run out the site waits for the next cycle instead of charging. DevSecOps checks credit use monthly. If credits are too tight near launch, we write a new note to move to a paid plan or another host. The code does not change between hosts.
+Hosting costs nothing and cannot surprise us with a bill: when credits run out the site waits for the next cycle instead of charging. The Free plan has 300 credits a month. A production deploy costs 15 and bandwidth costs 20 per GB, while deploy previews and branch deploys cost none. Deploying on every merge would use the whole month in 20 merges and pause the site. Weekly releases use about 60 to 75, which leaves about 11 GB of traffic before other usage. DevSecOps checks credit use weekly. If credits are too tight near launch, we write a new note to move to a paid plan or another host. The code does not change between hosts.
 
 ## Sources
 
