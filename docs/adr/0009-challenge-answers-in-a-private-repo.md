@@ -10,7 +10,7 @@ Decision 5 keeps challenges as files in this repo and says the repo must stay pr
 
 ## Decision
 
-Challenge content, including answers, hints and solution writeups, lives in a separate private repo, `theoithinkk/CyberPath-challenges`. This repo stays public and never holds an answer. The challenge loader lives here. At deploy time it reads the private repo with a read-only deploy key that DevSecOps keeps in the host's secret settings, and it stores each answer as an HMAC digest. This replaces the part of decision 5 about where challenge files live. Its review and checking rules still apply.
+Challenge content, including answers, hints and solution writeups, lives in a separate private repo, `cyberpath-iso/CyberPath-challenges`. This repo stays public and never holds an answer. The challenge loader lives here. At deploy time it reads the private repo with a read-only deploy key that DevSecOps keeps in the host's secret settings, and it stores each answer as an HMAC digest. This replaces the part of decision 5 about where challenge files live. Its review and checking rules still apply.
 
 ## Consequences
 
