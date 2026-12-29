@@ -9,6 +9,7 @@
  * - The player is identified by the session cookie (a guest or a Google member). No ids in URLs for "me".
  * - Errors always use ApiError with the HTTP status shown next to each code.
  * - Answers never appear in any reply. The server only says "correct" or "not_yet".
+ * - Every request body has a Zod schema in schemas.ts. A body that fails it gets invalid_input (decision 14).
  */
 
 // ---------- Shared ----------
@@ -22,7 +23,7 @@ export type ApiErrorCode =
   | "invalid_input" // 400: the body or a parameter failed validation
   | "unauthorized" // 401: no session; the screen should start a guest session
   | "not_found" // 404
-  | "rate_limited" // 429: too many attempts; see retryAfterSeconds
+  | "rate_limited" // 429: over 10 answer attempts a minute per player or 100 per IP address; see retryAfterSeconds
   | "server_error"; // 500
 
 export interface ApiError {
@@ -38,7 +39,7 @@ export type Timestamp = string;
 
 // ---------- Player ----------
 
-/** GET /api/v1/me */
+/** GET /api/v1/me. After a guest signs in, progress includes what they did as a guest (decision 12). */
 export interface MeResponse {
   player: {
     id: string;
@@ -58,7 +59,7 @@ export interface ChallengeSummary {
   title: string;
   track: Track;
   difficulty: Difficulty;
-  points: number;
+  points: number; // full value, a multiple of 5 so a 20% hint cost is a whole number
   solved: boolean;
 }
 
@@ -69,7 +70,7 @@ export interface ListChallengesResponse {
 
 export interface ChallengeFile {
   name: string;
-  url: string; // download link served from object storage
+  url: string; // path to a static file served with the site (decision 13)
   sizeBytes: number;
 }
 
@@ -78,6 +79,7 @@ export interface ChallengeDetail extends ChallengeSummary {
   files: ChallengeFile[];
   hintsTotal: number;
   hintsUsed: number;
+  hintCost: number; // points each hint takes off; show it before the player reveals one (decision 16)
   startedAt: Timestamp | null;
   solvedAt: Timestamp | null;
 }
@@ -133,7 +135,7 @@ export interface GetQuizResponse {
   };
 }
 
-/** POST /api/v1/quiz/submissions */
+/** POST /api/v1/quiz/submissions. Scored with the weights of quizVersion, even if a newer quiz is out (decision 16). */
 export interface SubmitQuizRequest {
   quizVersion: string;
   answers: { questionId: string; optionId: string }[];
