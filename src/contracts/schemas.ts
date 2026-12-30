@@ -1,5 +1,9 @@
 import { z } from "zod";
-import type { SubmitAnswerRequest, SubmitQuizRequest } from "./v1";
+import type {
+  SetReactionRequest,
+  SubmitAnswerRequest,
+  SubmitQuizRequest,
+} from "./v1";
 
 // Runtime checks for request bodies (decision 14). Each schema must produce
 // its type in v1.ts. `satisfies` fails the typecheck if the two drift apart.
@@ -7,6 +11,10 @@ import type { SubmitAnswerRequest, SubmitQuizRequest } from "./v1";
 export const SubmitAnswerRequestSchema = z.object({
   answer: z.string().trim().min(1).max(200),
 }) satisfies z.ZodType<SubmitAnswerRequest>;
+
+export const SetReactionRequestSchema = z.object({
+  reaction: z.enum(["liked", "okay", "not_for_me"]),
+}) satisfies z.ZodType<SetReactionRequest>;
 
 const Id = z.string().min(1).max(100);
 

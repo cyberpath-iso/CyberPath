@@ -6,9 +6,11 @@
  * Changing anything here needs the Tech Lead plus one frontend and one backend reviewer.
  *
  * Shared rules:
- * - The player is identified by the session cookie (a guest or a Google member). No ids in URLs for "me".
+ * - There are no accounts. A session cookie identifies the visitor (decision 12). The server sets it the
+ *   first time a visitor changes something, so screens never handle it. No visitor ids in URLs or replies.
  * - Errors always use ApiError with the HTTP status shown next to each code.
  * - Answers never appear in any reply. The server only says "correct" or "not_yet".
+ * - There are no points or scores in any reply (decision 16).
  * - Every request body has a Zod schema in schemas.ts. A body that fails it gets invalid_input (decision 14).
  */
 
@@ -21,9 +23,8 @@ export type Difficulty = "easy" | "medium" | "hard";
 
 export type ApiErrorCode =
   | "invalid_input" // 400: the body or a parameter failed validation
-  | "unauthorized" // 401: no session; the screen should start a guest session
   | "not_found" // 404
-  | "rate_limited" // 429: over 10 answer attempts a minute per player or 100 per IP address; see retryAfterSeconds
+  | "rate_limited" // 429: over 10 answer attempts a minute per session or 100 per IP address; see retryAfterSeconds
   | "server_error"; // 500
 
 export interface ApiError {
@@ -37,19 +38,10 @@ export interface ApiError {
 /** ISO 8601 timestamp, e.g. "2026-12-07T09:30:00Z". */
 export type Timestamp = string;
 
-// ---------- Player ----------
-
-/** GET /api/v1/me. After a guest signs in, progress includes what they did as a guest (decision 12). */
-export interface MeResponse {
-  player: {
-    id: string;
-    kind: "guest" | "member";
-    displayName: string | null; // null for guests
-  };
-  progress: {
-    points: number;
-    solvedCount: number;
-  };
+export interface CareerSummary {
+  id: string;
+  name: string;
+  summary: string;
 }
 
 // ---------- Flow 1: browse and start a challenge ----------
@@ -59,7 +51,7 @@ export interface ChallengeSummary {
   title: string;
   track: Track;
   difficulty: Difficulty;
-  points: number; // full value, a multiple of 5 so a 20% hint cost is a whole number
+  tried: boolean; // true once this visitor has started it
   solved: boolean;
 }
 
@@ -79,7 +71,8 @@ export interface ChallengeDetail extends ChallengeSummary {
   files: ChallengeFile[];
   hintsTotal: number;
   hintsUsed: number;
-  hintCost: number; // points each hint takes off; show it before the player reveals one (decision 16)
+  reaction: Reaction | null; // null until the visitor picks one
+  careers: CareerSummary[]; // careers that do this kind of work
   startedAt: Timestamp | null;
   solvedAt: Timestamp | null;
 }
@@ -103,23 +96,34 @@ export interface SubmitAnswerRequest {
 
 export interface SubmitAnswerResponse {
   result: "correct" | "not_yet";
-  pointsAwarded: number; // 0 for not_yet or an already-solved challenge
   solvedAt: Timestamp | null;
 }
 
 // ---------- Flow 3: get a hint ----------
 
-/** POST /api/v1/challenges/{id}/hints (no body). Reveals the next hint. */
+/** POST /api/v1/challenges/{id}/hints (no body). Reveals the next hint. Hints are free. */
 export interface GetHintResponse {
   hint: {
     index: number; // 1-based
     text: string;
-    pointCost: number; // taken off this challenge's points when solved
   };
   hintsRemaining: number;
 }
 
-// ---------- Flow 4: take the quiz ----------
+// ---------- Flow 4: say if you enjoyed it ----------
+
+export type Reaction = "liked" | "okay" | "not_for_me";
+
+/** PUT /api/v1/challenges/{id}/reaction. Optional, solved or not. Sending it again replaces the last one. */
+export interface SetReactionRequest {
+  reaction: Reaction;
+}
+
+export interface SetReactionResponse {
+  reaction: Reaction;
+}
+
+// ---------- Flow 5: take the quiz ----------
 
 export interface QuizQuestion {
   id: string;
@@ -130,12 +134,12 @@ export interface QuizQuestion {
 /** GET /api/v1/quiz */
 export interface GetQuizResponse {
   quiz: {
-    version: string; // ties answers to the weights they were scored with
+    version: string; // ties answers to the weights they are matched with
     questions: QuizQuestion[];
   };
 }
 
-/** POST /api/v1/quiz/submissions. Scored with the weights of quizVersion, even if a newer quiz is out (decision 16). */
+/** POST /api/v1/quiz/submissions. Matched with the weights of quizVersion, even if a newer quiz is out (decision 16). */
 export interface SubmitQuizRequest {
   quizVersion: string;
   answers: { questionId: string; optionId: string }[];
@@ -146,30 +150,48 @@ export interface SubmitQuizResponse {
   submittedAt: Timestamp;
 }
 
-// ---------- Flow 5: get recommendations ----------
+// ---------- Flow 6: get career matches ----------
 
 export interface RecommendationReason {
   source: "quiz" | "challenge";
-  label: string; // e.g. "Solved: Packet trail" or "Quiz: enjoys investigating"
-  points: number;
+  label: string; // e.g. "You liked: Packet trail" or "Quiz: enjoys investigating"
 }
 
 export interface Recommendation {
-  specialization: {
-    id: string;
-    name: string;
-    summary: string;
-  };
-  score: number;
-  reasons: RecommendationReason[]; // every match shows what earned it
-  resources: { title: string; url: string }[]; // approved links only, https
+  career: CareerSummary;
+  reasons: RecommendationReason[]; // every match shows what earned it, in words
 }
 
-/** GET /api/v1/recommendations. Returns the top 3. */
+/** GET /api/v1/recommendations. Up to 3, best match first. Empty until the visitor takes the quiz or tries a challenge. */
 export interface GetRecommendationsResponse {
   recommendations: Recommendation[];
   basedOn: {
     quizSubmitted: boolean;
-    challengesSolved: number;
+    challengesTried: number;
   };
 }
+
+// ---------- Flow 7: explore careers ----------
+
+/** GET /api/v1/careers */
+export interface ListCareersResponse {
+  careers: CareerSummary[];
+}
+
+export interface CareerDetail extends CareerSummary {
+  whatTheyDo: string; // Markdown
+  skills: string[];
+  certifications: string[];
+  resources: { title: string; url: string }[]; // approved links only, https
+  challenges: ChallengeSummary[]; // "try a taste of this"
+}
+
+/** GET /api/v1/careers/{id} */
+export interface GetCareerResponse {
+  career: CareerDetail;
+}
+
+// ---------- Flow 8: clear my progress ----------
+
+// DELETE /api/v1/progress (no body). Deletes everything saved for this session, removes the cookie and
+// replies 204 with no body. Safe to call when there is nothing to clear.
