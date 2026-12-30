@@ -1,5 +1,5 @@
 # Progress
 
-Accounts, saved progress and ratings.
+Saved progress and reactions.
 
 Owner: Backend 1.

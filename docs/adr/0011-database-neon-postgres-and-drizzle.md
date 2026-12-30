@@ -6,7 +6,7 @@ Date: 2026-12-02
 
 ## Context
 
-We need PostgreSQL for players, progress, solves, ratings, answer digests and rate limits, at no cost. Supabase's free tier pauses projects after a period of no use. Neon's Free plan gives 1 GB of storage per project, 100 compute-hours a month, scales to zero after 5 minutes idle, does not bill overages, and allows 10 branches per project, which suits test and preview databases.
+We need PostgreSQL for visitor sessions, progress, reactions, quiz answers, answer digests and rate limits, at no cost. Supabase's free tier pauses projects after a period of no use. Neon's Free plan gives 1 GB of storage per project, 100 compute-hours a month, scales to zero after 5 minutes idle, does not bill overages, and allows 10 branches per project, which suits test and preview databases.
 
 ## Decision
 

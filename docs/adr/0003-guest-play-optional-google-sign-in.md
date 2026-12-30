@@ -1,6 +1,6 @@
 # 3. Guest play with optional Google sign-in
 
-Status: Proposed
+Status: Replaced by [decision 12](./0012-visitor-session-cookie.md) on 2026-12-30.
 
 Date: 2026-11-11
 

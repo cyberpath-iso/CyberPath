@@ -6,7 +6,7 @@ Date: 2026-12-02
 
 ## Context
 
-We use several services: GitHub, Netlify, Neon, Google Cloud for sign-in, Sanity, Sentry, UptimeRobot and Google Drive. If they belong to personal accounts, the project breaks when that person graduates or leaves.
+We use several services: GitHub, Netlify, Neon, Sanity, Sentry, UptimeRobot and Google Drive. If they belong to personal accounts, the project breaks when that person graduates or leaves.
 
 ## Decision
 

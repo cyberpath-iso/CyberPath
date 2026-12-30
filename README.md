@@ -38,10 +38,10 @@ Then open http://localhost:3000.
 | `src/app/quest`              | CyberQuest screens                                                                   | Frontend 2                                  |
 | `src/app/pathways`           | Career Pathways screens                                                              | Frontend 3                                  |
 | `src/contracts`              | The API contract                                                                     | Technical Lead with both teams              |
-| `src/server/progress`        | Accounts, saved progress and ratings                                                 | Backend 1                                   |
-| `src/server/auth`            | Sign-in and sessions                                                                 | Backend 1                                   |
+| `src/server/progress`        | Saved progress and reactions                                                         | Backend 1                                   |
+| `src/server/auth`            | Visitor session cookie                                                               | Backend 1                                   |
 | `src/server/db`              | Database schema and connection                                                       | Backend 1                                   |
-| `src/server/challenges`      | Answer checks, hints and scoring                                                     | Backend 2                                   |
+| `src/server/challenges`      | Answer checks and hints                                                              | Backend 2                                   |
 | `src/server/recommendations` | Quiz and career matching                                                             | Backend 3                                   |
 | `src/server/content`         | Reads the CMS                                                                        | Backend 1 with Frontend 1 (to be confirmed) |
 | `content/challenges`         | Pointer only: challenges and answers live in the private `CyberPath-challenges` repo | Challenge Developers                        |
@@ -54,7 +54,7 @@ Then open http://localhost:3000.
 - Work on short-lived branches.
 - `main` is protected and always releasable.
 - Every change needs one approval.
-- Sign-in, scoring and anything touching answers need two approvals.
+- Sessions, career matching and anything touching answers need two approvals.
 - Every decision gets a note in `docs/adr`.
 - Versions are pinned. No major upgrades before launch.
 

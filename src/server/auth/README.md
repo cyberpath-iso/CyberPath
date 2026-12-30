@@ -1,5 +1,5 @@
 # Auth
 
-Sign-in and sessions.
+The visitor session cookie. There are no accounts (decision 12).
 
 Owner: Backend 1.
