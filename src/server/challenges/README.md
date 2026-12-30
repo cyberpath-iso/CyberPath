@@ -1,5 +1,5 @@
 # Challenges
 
-Answer checks and hints.
+Answer checks, hints and scoring.
 
 Owner: Backend 2.
